@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador de Planificación Round Robin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body class="bg-light">
+    <div class="container py-5">
+      <header class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">
+          Simulador de Procesos (Round Robin)
+        </h1>
+        <p class="lead text-secondary">
+          Trabajo Grupal USB (Sistemas Operativos)
+        </p>
+        <hr />
+      </header>
+
+      <div class="card-simulador">
+        <section id="entrada-datos">
+          <h2 class="h4 border-bottom pb-2 mb-3">
+            1. Configuración de Procesos
+          </h2>
+
+          <div
+            class="row g-3 align-items-center mb-4 p-3 border rounded bg-light"
+          >
+            <div class="col-md-4 col-sm-6">
+              <label for="num-procesos" class="form-label fw-bold"
+                >Número de Procesos:</label
+              >
+              <input
+                type="number"
+                id="num-procesos"
+                min="1"
+                value=""
+                class="form-control form-control-sm"
+              />
+            </div>
+            <div class="col-md-4 col-sm-6">
+              <label for="quantum" class="form-label fw-bold"
+                >Cuantum (q):</label
+              >
+              <input
+                type="number"
+                id="quantum"
+                min="1"
+                value=""
+                class="form-control form-control-sm"
+              />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <button
+                class="btn btn-primary w-100"
+                onclick="generarTablaProcesos()"
+              >
+                Generar Tabla
+              </button>
+            </div>
+          </div>
+
+          <div id="contenedor-procesos" class="mb-4"></div>
+
+          <button
+            id="simular-btn"
+            class="btn btn-success btn-lg w-100"
+            onclick="simularRoundRobin()"
+            disabled
+          >
+            ▶ Iniciar Simulación
+          </button>
+        </section>
+      </div>
+      <div
+        id="resultados-simulacion"
+        style="display: none"
+        class="card-simulador"
+      >
+        <h2 class="h4 border-bottom pb-2 mb-3">
+          2. Diagrama de Gantt Detallado
+        </h2>
+
+        <div id="gantt-container" class="gantt mb-4"></div>
+
+        <div class="row mb-4">
+          <div class="col-12">
+            <h4 class="h6 text-primary">
+              Secuencia de Procesos en Ejecución (P + Ráfaga Restante)
+            </h4>
+            <div id="ejecucion-cola-container" class="table-responsive"></div>
+          </div>
+        </div>
+
+        <h2 class="h4 border-bottom pb-2 mb-3">
+          3. Tiempos de Ejecución y Métricas
+        </h2>
+        <div class="table-responsive">
+          <table
+            id="tabla-resultados"
+            class="table table-striped table-bordered align-middle"
+          >
+            <thead class="table-primary">
+              <tr>
+                <th>Proceso</th>
+                <th>T. Llegada (Ti)</th>
+                <th>T. Ráfaga Orig. (Tr_O)</th>
+                <th>T. Final (Tf)</th>
+                <th>T. Retorno (Trt)</th>
+                <th>T. Espera (Te)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
